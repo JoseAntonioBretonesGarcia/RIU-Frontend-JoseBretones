@@ -8,6 +8,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Peter Parker',
     firstAppearance: 'Amazing Fantasy #15 (1962)',
     powers: ['Sentido arácnido', 'Agilidad sobrehumana', 'Trepar muros'],
+    picture: '/images/heroes/spiderman.png',
   },
   {
     id: '2',
@@ -16,6 +17,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Clark Kent',
     firstAppearance: 'Action Comics #1 (1938)',
     powers: ['Vuelo', 'Superfuerza', 'Visión de rayos X'],
+    picture: '/images/heroes/superman.png',
   },
   {
     id: '3',
@@ -24,6 +26,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Bruce Wayne',
     firstAppearance: 'Detective Comics #27 (1939)',
     powers: ['Estratega', 'Artes marciales', 'Arsenal tecnológico'],
+    picture: '/images/heroes/batman.png',
   },
   {
     id: '4',
@@ -32,6 +35,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Tony Stark',
     firstAppearance: 'Tales of Suspense #39 (1963)',
     powers: ['Traje de combate', 'Genio tecnológico', 'Vuelo'],
+    picture: '/images/heroes/ironman.png',
   },
   {
     id: '5',
@@ -40,6 +44,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Diana Prince',
     firstAppearance: 'All Star Comics #8 (1941)',
     powers: ['Superfuerza', 'Lazo de la verdad', 'Vuelo'],
+    picture: '/images/heroes/wonder-woman.png',
   },
   {
     id: '6',
@@ -48,6 +53,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'James Howlett (Logan)',
     firstAppearance: 'Incredible Hulk #180 (1974)',
     powers: ['Regeneración', 'Garras de adamantium', 'Sentidos agudizados'],
+    picture: '/images/heroes/wolverine.png',
   },
   {
     id: '7',
@@ -56,6 +62,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Barry Allen',
     firstAppearance: 'Showcase #4 (1956)',
     powers: ['Supervelocidad', 'Viaje en el tiempo', 'Reflejos sobrehumanos'],
+    picture: '/images/heroes/flash.png',
   },
   {
     id: '8',
@@ -64,6 +71,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Thor Odinson',
     firstAppearance: 'Journey into Mystery #83 (1962)',
     powers: ['Control del rayo', 'Superfuerza', 'Vuelo'],
+    picture: '/images/heroes/thor.png',
   },
   {
     id: '9',
@@ -72,6 +80,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Arthur Curry',
     firstAppearance: 'More Fun Comics #73 (1941)',
     powers: ['Control de criaturas marinas', 'Resistencia al agua', 'Superfuerza'],
+    picture: '/images/heroes/aquaman.png',
   },
   {
     id: '10',
@@ -80,6 +89,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Natasha Romanoff',
     firstAppearance: 'Tales of Suspense #52 (1964)',
     powers: ['Combate cuerpo a cuerpo', 'Espionaje', 'Reflejos mejorados'],
+    picture: '/images/heroes/black-widow.png',
   },
   {
     id: '11',
@@ -88,6 +98,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Hal Jordan',
     firstAppearance: 'Showcase #22 (1959)',
     powers: ['Anillo de poder', 'Constructos de energía', 'Vuelo'],
+    picture: '/images/heroes/green-lantern.png',
   },
   {
     id: '12',
@@ -96,6 +107,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Bruce Banner',
     firstAppearance: 'Incredible Hulk #1 (1962)',
     powers: ['Superfuerza ilimitada', 'Regeneración', 'Resistencia extrema'],
+    picture: '/images/heroes/hulk.png',
   },
   {
     id: '13',
@@ -104,6 +116,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Barbara Gordon',
     firstAppearance: 'Detective Comics #359 (1967)',
     powers: ['Genio informático', 'Artes marciales', 'Agilidad'],
+    picture: '/images/heroes/bat-girl.png',
   },
   {
     id: '14',
@@ -112,6 +125,7 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Hank Pym',
     firstAppearance: 'Tales to Astonish #27 (1962)',
     powers: ['Reducción y expansión', 'Comunicación con insectos', 'Fuerza aumentada'],
+    picture: '/images/heroes/antman.png',
   },
   {
     id: '15',
@@ -120,5 +134,6 @@ export const HEROES_MOCK: Hero[] = [
     alterEgo: 'Manuel Fuerte',
     firstAppearance: 'Cómic local (2021)',
     powers: ['Fuerza descomunal', 'Optimismo inquebrantable'],
+    picture: '/images/heroes/manolito.png',
   },
 ];
