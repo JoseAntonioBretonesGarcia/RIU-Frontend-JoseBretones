@@ -1,0 +1,98 @@
+.hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background-color: #eae6e3;
+  color: rgba(0, 0, 0, 0.87);
+  border: 1px solid transparent;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
+
+  &:hover {
+    border-color: #aa1318;
+    box-shadow:
+      0 12px 28px -6px rgba(170, 19, 24, 0.35),
+      0 0 0 1px rgba(170, 19, 24, 0.15);
+    transform: translateY(-3px);
+  }
+}
+
+.hero-card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  min-width: 120px;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: rgba(0, 0, 0, 0.08);
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.hero-avatar-picture {
+  object-fit: cover;
+  background: none;
+}
+
+.hero-card-title {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero-name {
+  font-weight: 600;
+  font-size: 1.05rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-alter-ego {
+  font-size: 0.9rem;
+  color: rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.publisher-badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.publisher-marvel {
+  background: rgba(170, 19, 24, 0.12);
+  color: #aa1318;
+  align-self: center;
+}
+
+.publisher-dc {
+  background: rgba(30, 78, 173, 0.12);
+  color: #1e4ead;
+  align-self: center;
+}

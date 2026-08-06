@@ -1,0 +1,40 @@
+
+<mat-card class="hero-card" appearance="outlined">
+          <div class="hero-card-header">
+            @if (hero().picture) {
+              <img class="hero-avatar hero-avatar-picture" [src]="hero().picture" [alt]="hero().superhero" />
+            } @else {
+              <div
+                class="hero-avatar"
+                [class.publisher-marvel]="hero().publisher === 'Marvel Comics'"
+                [class.publisher-dc]="hero().publisher === 'DC Comics'"
+              >
+                {{ getInitials(hero().superhero) }}
+              </div>
+            }
+            <div class="hero-card-title">
+              <span class="hero-name">{{ hero().superhero }}</span>
+              <span class="hero-alter-ego">{{ hero().alterEgo }}</span>
+            </div>
+          </div>
+
+
+          <div class="hero-card-actions">
+
+            <span
+            class="publisher-badge"
+            [class.publisher-marvel]="hero().publisher === 'Marvel Comics'"
+            [class.publisher-dc]="hero().publisher === 'DC Comics'"
+            >
+                {{ hero().publisher }}
+            </span>
+            <div>
+            <button mat-icon-button (click)="edit.emit(hero())" aria-label="Edit hero">
+              <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button (click)="delete.emit(hero())" aria-label="Delete hero">
+              <mat-icon>delete</mat-icon>
+            </button>
+            </div>
+          </div>
+        </mat-card>
