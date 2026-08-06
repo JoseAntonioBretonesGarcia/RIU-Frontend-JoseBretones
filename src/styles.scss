@@ -5,6 +5,12 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
+:root {
+  --app-surface-dark: #2b2b2d;
+  --mat-option-selected-state-layer-color: rgba(170, 19, 24, 0.24);
+  --mat-option-selected-state-label-text-color: #aa1318;
+}
+
 html {
   height: 100%;
   @include mat.theme(
