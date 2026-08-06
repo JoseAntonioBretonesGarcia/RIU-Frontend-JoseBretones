@@ -1,0 +1,76 @@
+.search-field {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 16px 0 16px;
+
+  .mat-mdc-text-field-wrapper {
+    background-color: var(--app-surface-dark);
+    border-radius: 4px;
+  }
+
+  --mat-form-field-outlined-outline-color: rgba(255, 255, 255, 0.3);
+  --mat-form-field-outlined-hover-outline-color: rgba(255, 255, 255, 0.5);
+  --mat-form-field-outlined-focus-outline-color: #aa1318;
+
+  input {
+    color: #fff;
+  }
+
+  input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  mat-icon {
+    margin-right: 8px;
+    color: #fff;
+  }
+}
+
+.hero-list-card {
+  background: var(--app-surface-dark);
+  color: #fff;
+
+  --mat-paginator-container-text-color: rgba(255, 255, 255, 0.87);
+  --mat-paginator-container-background-color: transparent;
+  --mat-paginator-enabled-icon-color: rgba(255, 255, 255, 0.87);
+  --mat-paginator-disabled-icon-color: rgba(255, 255, 255, 0.3);
+  --mat-select-enabled-trigger-text-color: rgba(255, 255, 255, 0.87);
+  --mat-select-enabled-arrow-color: rgba(255, 255, 255, 0.6);
+}
+
+.add-hero-button {
+  --mat-button-filled-container-color: #aa1318;
+  --mat-button-filled-label-text-color: #fff;
+}
+
+.hero-list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 16px 0 16px;
+
+  h2 {
+    margin: 0;
+    font-family: 'Anton', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: #fff;
+  }
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+mat-paginator {
+  margin-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+
+  ::ng-deep .mat-mdc-paginator-container {
+    justify-content: center !important;
+  }
+}

@@ -1,0 +1,29 @@
+<mat-card class="hero-list-card">
+  <div class="hero-list-header">
+    <h2>HÉROES</h2>
+    <button mat-flat-button class="add-hero-button" routerLink="/heroes/new">
+      Nuevo héroe
+    </button>
+  </div>
+  <mat-form-field appearance="outline" class="search-field">
+  <mat-icon matPrefix>search</mat-icon>
+  <input matInput [formControl]="searchControl" placeholder="Filtrar por nombre" />
+</mat-form-field>
+  
+
+  <mat-card-content>
+    <div class="hero-grid">
+      @for (hero of pagedHeroes(); track hero.id) {
+          <app-hero-card [hero]="hero" (edit)="onEditHero($event)" (delete)="onDeleteHero($event)"></app-hero-card>
+      }
+    </div>
+
+    <mat-paginator
+      color="warn"
+      [length]="filteredHeroes().length"
+      [pageSize]="pageSize()"
+      [pageSizeOptions]="[6, 12, 24]"
+      (page)="onPageChange($event)"
+    />
+  </mat-card-content>
+</mat-card>
