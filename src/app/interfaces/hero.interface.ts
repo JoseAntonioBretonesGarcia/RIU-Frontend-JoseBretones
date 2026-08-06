@@ -5,7 +5,7 @@ export interface Hero {
   alterEgo: string;
   firstAppearance: string;
   powers: string[];
-  altImg?: string;
+  picture?: string;
 }
 
 export enum Publisher {
