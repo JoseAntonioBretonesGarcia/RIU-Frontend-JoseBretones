@@ -1,0 +1,28 @@
+.publisher-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.publisher-marvel {
+  background: rgba(170, 19, 24, 0.12);
+  color: #aa1318;
+}
+
+.publisher-dc {
+  background: rgba(30, 78, 173, 0.12);
+  color: #1e4ead;
+}
+
+.publisher-badge-solid.publisher-marvel {
+  background: color-mix(in srgb, #aa1318 65%, white);
+  color: #fff;
+}
+
+.publisher-badge-solid.publisher-dc {
+  background: color-mix(in srgb, #1e4ead 65%, white);
+  color: #fff;
+}
