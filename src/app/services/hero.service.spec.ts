@@ -16,21 +16,21 @@ describe('HeroService', () => {
   });
 
   it('searchHeroes should return heroes whose name contains the term, case-insensitively', () => {
-    // Act — search in UPPERCASE on purpose, to actually exercise the case-insensitive behavior
-    const result = service.searchHeroes('MAN');
+    // Act — search in lowercase on purpose (mock names are uppercase), to exercise the case-insensitive behavior
+    const result = service.searchHeroes('man');
 
     // Assert
     expect(result).toHaveLength(8);
     expect(result.map((hero) => hero.superhero)).toEqual(
       expect.arrayContaining([
-        'Spiderman',
-        'Superman',
-        'Batman',
-        'Iron Man',
-        'Wonder Woman',
-        'Aquaman',
-        'Ant-Man',
-        'Manolito el Fuerte',
+        'SPIDERMAN',
+        'SUPERMAN',
+        'BATMAN',
+        'IRON MAN',
+        'WONDER WOMAN',
+        'AQUAMAN',
+        'ANT-MAN',
+        'MANOLITO EL FUERTE',
       ]),
     );
   });
