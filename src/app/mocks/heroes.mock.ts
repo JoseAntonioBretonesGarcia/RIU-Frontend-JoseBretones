@@ -3,7 +3,7 @@ import { Hero, Publisher } from '../interfaces/hero.interface';
 export const HEROES_MOCK: Hero[] = [
   {
     id: '1',
-    superhero: 'Spiderman',
+    superhero: 'SPIDERMAN',
     publisher: Publisher.MarvelComics,
     alterEgo: 'Peter Parker',
     firstAppearance: 'Amazing Fantasy #15 (1962)',
@@ -12,7 +12,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '2',
-    superhero: 'Superman',
+    superhero: 'SUPERMAN',
     publisher: Publisher.DCComics,
     alterEgo: 'Clark Kent',
     firstAppearance: 'Action Comics #1 (1938)',
@@ -21,7 +21,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '3',
-    superhero: 'Batman',
+    superhero: 'BATMAN',
     publisher: Publisher.DCComics,
     alterEgo: 'Bruce Wayne',
     firstAppearance: 'Detective Comics #27 (1939)',
@@ -30,7 +30,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '4',
-    superhero: 'Iron Man',
+    superhero: 'IRON MAN',
     publisher: Publisher.MarvelComics,
     alterEgo: 'Tony Stark',
     firstAppearance: 'Tales of Suspense #39 (1963)',
@@ -39,7 +39,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '5',
-    superhero: 'Wonder Woman',
+    superhero: 'WONDER WOMAN',
     publisher: Publisher.DCComics,
     alterEgo: 'Diana Prince',
     firstAppearance: 'All Star Comics #8 (1941)',
@@ -48,7 +48,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '6',
-    superhero: 'Wolverine',
+    superhero: 'WOLVERINE',
     publisher: Publisher.MarvelComics,
     alterEgo: 'James Howlett (Logan)',
     firstAppearance: 'Incredible Hulk #180 (1974)',
@@ -57,7 +57,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '7',
-    superhero: 'Flash',
+    superhero: 'FLASH',
     publisher: Publisher.DCComics,
     alterEgo: 'Barry Allen',
     firstAppearance: 'Showcase #4 (1956)',
@@ -66,7 +66,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '8',
-    superhero: 'Thor',
+    superhero: 'THOR',
     publisher: Publisher.MarvelComics,
     alterEgo: 'Thor Odinson',
     firstAppearance: 'Journey into Mystery #83 (1962)',
@@ -75,7 +75,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '9',
-    superhero: 'Aquaman',
+    superhero: 'AQUAMAN',
     publisher: Publisher.DCComics,
     alterEgo: 'Arthur Curry',
     firstAppearance: 'More Fun Comics #73 (1941)',
@@ -84,7 +84,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '10',
-    superhero: 'Black Widow',
+    superhero: 'BLACK WIDOW',
     publisher: Publisher.MarvelComics,
     alterEgo: 'Natasha Romanoff',
     firstAppearance: 'Tales of Suspense #52 (1964)',
@@ -93,7 +93,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '11',
-    superhero: 'Green Lantern',
+    superhero: 'GREEN LANTERN',
     publisher: Publisher.DCComics,
     alterEgo: 'Hal Jordan',
     firstAppearance: 'Showcase #22 (1959)',
@@ -102,7 +102,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '12',
-    superhero: 'Hulk',
+    superhero: 'HULK',
     publisher: Publisher.MarvelComics,
     alterEgo: 'Bruce Banner',
     firstAppearance: 'Incredible Hulk #1 (1962)',
@@ -111,7 +111,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '13',
-    superhero: 'Batgirl',
+    superhero: 'BATGIRL',
     publisher: Publisher.DCComics,
     alterEgo: 'Barbara Gordon',
     firstAppearance: 'Detective Comics #359 (1967)',
@@ -120,7 +120,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '14',
-    superhero: 'Ant-Man',
+    superhero: 'ANT-MAN',
     publisher: Publisher.MarvelComics,
     alterEgo: 'Hank Pym',
     firstAppearance: 'Tales to Astonish #27 (1962)',
@@ -129,7 +129,7 @@ export const HEROES_MOCK: Hero[] = [
   },
   {
     id: '15',
-    superhero: 'Manolito el Fuerte',
+    superhero: 'MANOLITO EL FUERTE',
     publisher: Publisher.MarvelComics,
     alterEgo: 'Manuel Fuerte',
     firstAppearance: 'Cómic local (2021)',
