@@ -14,6 +14,8 @@ import { Hero } from '../../interfaces/hero.interface';
 import { MatDialog } from '@angular/material/dialog';
 import { ConfirmDialog } from '../../shared/confirm-dialog/confirm-dialog';
 import { HeroCard } from './components/hero-card/hero-card';
+import { LoadingService } from '../../shared/loading/loading.service';
+import { NotificationService } from '../../shared/notification/notification.service';
 
 function spanishPaginatorIntl(): MatPaginatorIntl {
   const intl = new MatPaginatorIntl();
@@ -76,6 +78,8 @@ export class HeroList {
 
   //Dialog
   private dialog = inject(MatDialog);
+  private loadingService = inject(LoadingService);
+  private notificationService = inject(NotificationService);
 
   onPageChange(event: PageEvent): void {
     this.pageIndex.set(event.pageIndex);
@@ -96,7 +100,14 @@ export class HeroList {
     });
 
     dialogRef.afterClosed().subscribe((confirmed) => {
-      if (confirmed) this.heroService.deleteHero(hero.id);
+      if (!confirmed) return;
+
+      this.loadingService.wrap(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 800));
+        this.heroService.deleteHero(hero.id);
+      }).then(() => {
+        this.notificationService.success('Héroe eliminado correctamente');
+      });
     });
   }
 }

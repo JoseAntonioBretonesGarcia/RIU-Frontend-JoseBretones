@@ -1,25 +1,39 @@
 <mat-card class="hero-list-card">
   <div class="hero-list-header">
-    <h2>HÉROES</h2>
+    <h1>HÉROES</h1>
     <button mat-flat-button class="add-hero-button" routerLink="/heroes/new">
       Nuevo héroe
     </button>
   </div>
   <mat-form-field appearance="outline" class="search-field">
+  <mat-label>Filtrar por nombre</mat-label>
   <mat-icon matPrefix>search</mat-icon>
-  <input matInput [formControl]="searchControl" placeholder="Filtrar por nombre" />
+  <input matInput [formControl]="searchControl" />
 </mat-form-field>
   
 
   <mat-card-content>
-    <div class="hero-grid">
-      @for (hero of pagedHeroes(); track hero.id) {
+    @if (pagedHeroes().length === 0) {
+      <div class="hero-empty-state">
+        <mat-icon>search_off</mat-icon>
+        @if (searchTerm()) {
+          <p>No encontramos héroes que coincidan con "{{ searchTerm() }}".</p>
+        } @else {
+          <p>Todavía no hay héroes registrados.</p>
+          <button mat-flat-button class="add-hero-button" routerLink="/heroes/new">
+            Crear el primero
+          </button>
+        }
+      </div>
+    } @else {
+      <div class="hero-grid">
+        @for (hero of pagedHeroes(); track hero.id) {
           <app-hero-card [hero]="hero" (edit)="onEditHero($event)" (delete)="onDeleteHero($event)"></app-hero-card>
-      }
-    </div>
+        }
+      </div>
+    }
 
     <mat-paginator
-      color="warn"
       [length]="filteredHeroes().length"
       [pageSize]="pageSize()"
       [pageSizeOptions]="[6, 12, 24]"
