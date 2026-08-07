@@ -1,0 +1,8 @@
+<span
+  class="publisher-badge"
+  [class.publisher-badge-solid]="variant() === 'solid'"
+  [class.publisher-marvel]="publisher() === 'Marvel Comics'"
+  [class.publisher-dc]="publisher() === 'DC Comics'"
+>
+  {{ publisher() }}
+</span>
