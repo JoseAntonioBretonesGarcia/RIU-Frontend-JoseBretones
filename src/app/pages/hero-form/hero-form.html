@@ -1,1 +1,87 @@
-<p>hero-form works!</p>
+<mat-card class="hero-form-card">
+  <div class="hero-form-header">
+    <button mat-icon-button routerLink="/heroes" aria-label="Volver a la lista de héroes">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <h1 class="hero-form-title">{{ (isEditMode ? 'Editar héroe' : 'Nuevo héroe') | uppercase }}</h1>
+  </div>
+
+  <form (submit)="onSubmit(); $event.preventDefault()">
+    <div class="hero-avatar-upload-wrapper">
+      <button
+        type="button"
+        class="hero-avatar-upload"
+        (click)="fileInput.click()"
+        aria-label="Subir foto de perfil"
+      >
+        @if (model().picture) {
+          <img [src]="model().picture" alt="Vista previa" />
+        } @else {
+          <mat-icon>person</mat-icon>
+        }
+        <span class="hero-avatar-upload-overlay">
+          <mat-icon>photo_camera</mat-icon>
+        </span>
+      </button>
+      <input
+        #fileInput
+        type="file"
+        accept="image/*"
+        hidden
+        (change)="onFileSelected($event)"
+      />
+    </div>
+
+    <mat-form-field appearance="outline" class="hero-form-field">
+      <mat-label>Nombre del héroe</mat-label>
+      <input matInput [formField]="heroForm.superhero" appUppercase />
+      @if (heroForm.superhero().touched() && heroForm.superhero().errors().length) {
+        <mat-error>{{ heroForm.superhero().errors()[0].message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="hero-form-field">
+      <mat-label>Identidad secreta</mat-label>
+      <input matInput [formField]="heroForm.alterEgo" />
+      @if (heroForm.alterEgo().touched() && heroForm.alterEgo().errors().length) {
+        <mat-error>{{ heroForm.alterEgo().errors()[0].message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="hero-form-field">
+      <mat-label>Primera aparición</mat-label>
+      <input matInput [formField]="heroForm.firstAppearance" />
+      @if (heroForm.firstAppearance().touched() && heroForm.firstAppearance().errors().length) {
+        <mat-error>{{ heroForm.firstAppearance().errors()[0].message }}</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="hero-form-field">
+      <mat-label>Editorial</mat-label>
+      <mat-select [formField]="heroForm.publisher">
+        <mat-select-trigger>
+          <app-publisher-badge [publisher]="model().publisher" variant="solid" />
+        </mat-select-trigger>
+        @for (publisher of publishers; track publisher) {
+          <mat-option [value]="publisher">
+            <app-publisher-badge [publisher]="publisher" variant="solid" />
+          </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <div class="hero-form-actions">
+      <button mat-stroked-button class="hero-form-cancel" type="button" routerLink="/heroes">
+        Cancelar
+      </button>
+      <button
+        mat-flat-button
+        class="hero-form-submit"
+        type="submit"
+        [disabled]="heroForm().invalid()"
+      >
+        Guardar
+      </button>
+    </div>
+  </form>
+</mat-card>
