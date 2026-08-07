@@ -11,3 +11,18 @@
   padding-bottom: 8px;
   min-width: 320px;
 }
+
+.confirm-dialog-icon {
+  color: #ded41e;
+}
+
+.confirm-dialog-cancel {
+  --mat-button-outlined-label-text-color: rgba(255, 255, 255, 0.87);
+  --mat-button-outlined-outline-color: rgba(255, 255, 255, 0.4);
+  --mat-button-outlined-state-layer-color: #fff;
+}
+
+.confirm-dialog-button {
+  --mat-button-filled-container-color: #aa1318;
+  --mat-button-filled-label-text-color: #fff;
+}
