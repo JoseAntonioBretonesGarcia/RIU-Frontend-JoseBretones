@@ -21,18 +21,12 @@
 
           <div class="hero-card-actions">
 
-            <span
-            class="publisher-badge"
-            [class.publisher-marvel]="hero().publisher === 'Marvel Comics'"
-            [class.publisher-dc]="hero().publisher === 'DC Comics'"
-            >
-                {{ hero().publisher }}
-            </span>
+            <app-publisher-badge [publisher]="hero().publisher" />
             <div>
-            <button mat-icon-button (click)="edit.emit(hero())" aria-label="Edit hero">
+            <button mat-icon-button (click)="edit.emit(hero())" aria-label="Editar héroe">
               <mat-icon>edit</mat-icon>
             </button>
-            <button mat-icon-button (click)="delete.emit(hero())" aria-label="Delete hero">
+            <button mat-icon-button (click)="delete.emit(hero())" aria-label="Borrar héroe">
               <mat-icon>delete</mat-icon>
             </button>
             </div>
