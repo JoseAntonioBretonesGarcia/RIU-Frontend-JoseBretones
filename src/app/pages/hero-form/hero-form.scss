@@ -1,0 +1,161 @@
+.hero-form-card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px;
+  background: var(--app-surface-dark);
+  color: #fff;
+
+  --mat-form-field-outlined-label-text-color: rgba(255, 255, 255, 0.7);
+  --mat-form-field-outlined-hover-label-text-color: rgba(255, 255, 255, 0.85);
+  --mat-form-field-outlined-focus-label-text-color: rgba(255, 255, 255, 0.95);
+  --mat-form-field-outlined-outline-color: rgba(255, 255, 255, 0.3);
+  --mat-form-field-outlined-hover-outline-color: rgba(255, 255, 255, 0.5);
+  --mat-form-field-outlined-focus-outline-color: rgba(255, 255, 255, 0.7);
+
+  /* El rojo queda reservado solo para errores de validación, no para el foco normal */
+  --mat-form-field-outlined-error-outline-color: #aa1318;
+  --mat-form-field-outlined-error-focus-outline-color: #aa1318;
+  --mat-form-field-outlined-error-hover-outline-color: #aa1318;
+  --mat-form-field-outlined-error-label-text-color: #aa1318;
+  --mat-form-field-outlined-error-focus-label-text-color: #aa1318;
+  --mat-form-field-outlined-error-hover-label-text-color: #aa1318;
+
+  --mat-select-enabled-arrow-color: rgba(255, 255, 255, 0.7);
+  --mat-select-focused-arrow-color: rgba(255, 255, 255, 0.95);
+}
+
+.hero-form-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 24px;
+
+  button {
+    color: rgba(255, 255, 255, 0.87);
+    width: 40px;
+    height: 40px;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    mat-icon {
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+      -webkit-text-stroke: 1px currentColor;
+    }
+  }
+}
+
+.hero-form-title {
+  font-size: 1.5rem;
+  font-family: 'Anton', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.hero-form-field {
+  display: block;
+  width: 100%;
+  margin-bottom: 24px;
+
+  input {
+    color: #fff;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: #fff;
+    -webkit-box-shadow: 0 0 0 1000px var(--app-surface-dark) inset;
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  mat-error {
+    font-size: 0.8rem;
+  }
+}
+
+.hero-avatar-upload-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.hero-avatar-upload {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  mat-icon {
+    font-size: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+
+    .hero-avatar-upload-overlay {
+      opacity: 1;
+    }
+  }
+}
+
+.hero-avatar-upload-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+
+  mat-icon {
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.hero-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.hero-form-cancel {
+  --mat-button-outlined-label-text-color: rgba(255, 255, 255, 0.87);
+  --mat-button-outlined-outline-color: rgba(255, 255, 255, 0.4);
+  --mat-button-outlined-state-layer-color: #fff;
+}
+
+.hero-form-submit {
+  --mat-button-filled-container-color: #aa1318;
+  --mat-button-filled-label-text-color: #fff;
+  --mat-button-filled-disabled-container-color: rgba(170, 19, 24, 0.3);
+  --mat-button-filled-disabled-label-text-color: rgba(255, 255, 255, 0.7);
+}
