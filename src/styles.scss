@@ -7,8 +7,21 @@
 
 :root {
   --app-surface-dark: #2b2b2d;
-  --mat-option-selected-state-layer-color: rgba(170, 19, 24, 0.24);
-  --mat-option-selected-state-label-text-color: #aa1318;
+  --mat-option-selected-state-layer-color: rgba(0, 0, 0, 0.06);
+  --mat-option-selected-state-label-text-color: inherit;
+  --mat-dialog-container-color: #3d3d40;
+  --mat-dialog-subhead-color: #fff;
+  --mat-dialog-supporting-text-color: rgba(255, 255, 255, 0.85);
+}
+
+.cdk-overlay-dark-backdrop {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 html {

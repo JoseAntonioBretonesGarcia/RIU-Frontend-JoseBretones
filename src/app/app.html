@@ -8,3 +8,17 @@
 <main class="app-content">
   <router-outlet />
 </main>
+
+<footer class="app-footer">
+  <div class="app-footer-accent"></div>
+  <div class="app-footer-content">
+    <span class="app-footer-wordmark">SÚPER<span class="app-wordmark-accent">HÉROES</span></span>
+    <span class="app-footer-text">Solución realizada por José Antonio Bretones García</span>
+  </div>
+</footer>
+
+@if (isLoading()) {
+  <div class="app-loading-overlay">
+    <mat-progress-spinner mode="indeterminate" diameter="110" strokeWidth="10" />
+  </div>
+}
