@@ -1,9 +1,9 @@
 <h2 mat-dialog-title class="confirm-dialog-title">
-  <mat-icon color="warn">warning</mat-icon>
-  {{ data.title }}
+  <mat-icon class="confirm-dialog-icon">warning</mat-icon>
+  {{ data.title | uppercase }}
 </h2>
 <mat-dialog-content class="confirm-dialog-content">{{ data.message }}</mat-dialog-content>
 <mat-dialog-actions align="end">
-  <button mat-button (click)="cancel()">Cancelar</button>
-  <button mat-flat-button color="warn" (click)="confirm()">Borrar</button>
+  <button mat-stroked-button class="confirm-dialog-cancel" (click)="cancel()">Cancelar</button>
+  <button mat-flat-button class="confirm-dialog-button" (click)="confirm()">Borrar</button>
 </mat-dialog-actions>
