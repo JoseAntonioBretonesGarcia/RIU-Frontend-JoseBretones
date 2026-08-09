@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { provideRouter, Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
+import { MatPaginator } from '@angular/material/paginator';
 import { of } from 'rxjs';
 
 import { HeroList } from './hero-list';
@@ -27,8 +29,8 @@ describe('HeroList', () => {
     expect(component).toBeTruthy();
   });
 
-  it('pagedHeroes debería mostrar solo los primeros pageSize héroes', () => {
-    // Arrange — HEROES_MOCK tiene 15 héroes, pageSize por defecto es 6
+  it('pagedHeroes should show only the first pageSize heroes', () => {
+    // Arrange — HEROES_MOCK has 15 heroes, default pageSize is 6
 
     // Act
     const result = component.pagedHeroes();
@@ -37,7 +39,7 @@ describe('HeroList', () => {
     expect(result).toHaveLength(6);
   });
 
-  it('onPageChange debería avanzar a la siguiente página de resultados', () => {
+  it('onPageChange should advance to the next page of results', () => {
     // Arrange
     const firstPage = component.pagedHeroes();
 
@@ -50,7 +52,7 @@ describe('HeroList', () => {
     expect(secondPage[0].id).not.toBe(firstPage[0].id);
   });
 
-  it('onEditHero debería navegar a la ruta de edición del héroe', () => {
+  it('onEditHero should navigate to the hero edit route', () => {
     // Arrange
     const navigateSpy = vi.spyOn(router, 'navigate');
     const hero = component.pagedHeroes()[0];
@@ -62,7 +64,7 @@ describe('HeroList', () => {
     expect(navigateSpy).toHaveBeenCalledWith(['heroes', hero.id, 'edit']);
   });
 
-  it('onDeleteHero debería abrir el diálogo de confirmación con el nombre del héroe', () => {
+  it('onDeleteHero should open the confirmation dialog with the hero name', () => {
     // Arrange
     const dialog = TestBed.inject(MatDialog);
     const openSpy = vi.spyOn(dialog, 'open').mockReturnValue({
@@ -84,7 +86,7 @@ describe('HeroList', () => {
     );
   });
 
-  it('onDeleteHero debería borrar el héroe cuando se confirma el diálogo', async () => {
+  it('onDeleteHero should delete the hero when the dialog is confirmed', async () => {
     // Arrange
     const dialog = TestBed.inject(MatDialog);
     vi.spyOn(dialog, 'open').mockReturnValue({
@@ -101,14 +103,34 @@ describe('HeroList', () => {
     expect(heroService.getHeroById(hero.id)).toBeNull();
   });
 
-  it('filteredHeroes debería actualizarse después del debounce al escribir en el buscador', async () => {
+  it('filteredHeroes should update after the debounce when typing in the search box', async () => {
     // Arrange
     component.searchControl.setValue('man');
 
-    // Act — esperamos más que los 300ms de debounceTime
+    // Act — wait longer than the 300ms debounceTime
     await new Promise((resolve) => setTimeout(resolve, 350));
 
     // Assert
     expect(component.filteredHeroes()).toHaveLength(8);
+  });
+
+  it('the visual mat-paginator should reset to page 0 when filtering while on a later page', async () => {
+    // Arrange — simulate the user clicking "next page" on the real paginator instead of
+    // calling onPageChange() directly, so the MatPaginator's internal state (what's shown
+    // on screen) is genuinely on page 1.
+    const paginator = fixture.debugElement.query(By.directive(MatPaginator))
+      .componentInstance as MatPaginator;
+    paginator.nextPage();
+    fixture.detectChanges();
+    expect(paginator.pageIndex).toBe(1);
+
+    // Act
+    component.searchControl.setValue('man');
+    await new Promise((resolve) => setTimeout(resolve, 350));
+    fixture.detectChanges();
+
+    // Assert
+    expect(component.pageIndex()).toBe(0);
+    expect(paginator.pageIndex).toBe(0);
   });
 });

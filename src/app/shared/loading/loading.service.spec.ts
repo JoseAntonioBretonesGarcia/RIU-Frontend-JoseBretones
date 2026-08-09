@@ -26,4 +26,22 @@ describe('LoadingService', () => {
     expect(service.isLoading()).toBe(false);
     expect(result).toBe('done');
   });
+
+  it('isLoading should remain true if another concurrent operation is still active', async () => {
+    // Arrange — two operations running at once, the first resolves before the second
+    let resolveSecond!: () => void;
+    const first = service.wrap(() => new Promise((resolve) => setTimeout(resolve, 10)));
+    const second = service.wrap(() => new Promise<void>((resolve) => (resolveSecond = resolve)));
+
+    // Act
+    await first;
+
+    // Assert — the first one finished, but the second one is still active
+    expect(service.isLoading()).toBe(true);
+
+    resolveSecond();
+    await second;
+
+    expect(service.isLoading()).toBe(false);
+  });
 });

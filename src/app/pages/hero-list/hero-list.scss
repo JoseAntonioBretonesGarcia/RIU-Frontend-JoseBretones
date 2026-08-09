@@ -108,9 +108,6 @@
 
 mat-paginator {
   margin-top: 8px;
+  padding-top: 16px;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
-
-  ::ng-deep .mat-mdc-paginator-container {
-    justify-content: center !important;
-  }
 }

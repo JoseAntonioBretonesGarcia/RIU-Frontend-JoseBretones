@@ -22,7 +22,7 @@ describe('SuccessSnackbar', () => {
     expect(component).toBeTruthy();
   });
 
-  it('debería mostrar el mensaje recibido', () => {
+  it('should display the received message', () => {
     expect(fixture.nativeElement.textContent).toContain('Héroe eliminado correctamente');
   });
 });

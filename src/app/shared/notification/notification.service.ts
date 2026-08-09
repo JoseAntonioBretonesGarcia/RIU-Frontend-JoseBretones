@@ -15,4 +15,12 @@ export class NotificationService {
       panelClass: 'app-success-snackbar-panel',
     });
   }
+
+  error(message: string): void {
+    this.snackBar.open(message, 'Cerrar', {
+      duration: 4000,
+      horizontalPosition: 'end',
+      verticalPosition: 'top',
+    });
+  }
 }

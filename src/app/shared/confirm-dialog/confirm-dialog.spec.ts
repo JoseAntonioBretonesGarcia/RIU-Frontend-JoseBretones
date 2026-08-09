@@ -28,7 +28,7 @@ describe('ConfirmDialog', () => {
     expect(component).toBeTruthy();
   });
 
-  it('confirm debería cerrar el diálogo con true', () => {
+  it('confirm should close the dialog with true', () => {
     // Act
     component.confirm();
 
@@ -36,7 +36,7 @@ describe('ConfirmDialog', () => {
     expect(dialogRef.close).toHaveBeenCalledWith(true);
   });
 
-  it('cancel debería cerrar el diálogo con false', () => {
+  it('cancel should close the dialog with false', () => {
     // Act
     component.cancel();
 

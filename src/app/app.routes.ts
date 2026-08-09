@@ -14,4 +14,5 @@ export const routes: Routes = [
     path: 'heroes/:id/edit',
     loadComponent: () => import('./pages/hero-form/hero-form').then((m) => m.HeroForm),
   },
+  { path: '**', redirectTo: 'heroes' },
 ];

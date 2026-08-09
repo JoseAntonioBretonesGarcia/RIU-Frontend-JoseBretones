@@ -35,6 +35,7 @@
 
     <mat-paginator
       [length]="filteredHeroes().length"
+      [pageIndex]="pageIndex()"
       [pageSize]="pageSize()"
       [pageSizeOptions]="[6, 12, 24]"
       (page)="onPageChange($event)"

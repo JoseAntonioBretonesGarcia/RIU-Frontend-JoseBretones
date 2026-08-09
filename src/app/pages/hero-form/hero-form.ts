@@ -44,11 +44,16 @@ export class HeroForm {
   private loadingService = inject(LoadingService);
   private notificationService = inject(NotificationService);
 
-  model = signal<Omit<Hero, 'id'>>(
-    this.heroId
-      ? (this.heroService.getHeroById(this.heroId) ?? this.emptyHero())
-      : this.emptyHero(),
-  );
+  private existingHero = this.heroId ? this.heroService.getHeroById(this.heroId) : null;
+
+  model = signal<Omit<Hero, 'id'>>(this.existingHero ?? this.emptyHero());
+
+  constructor() {
+    if (this.heroId && !this.existingHero) {
+      this.notificationService.error('No se encontró el héroe solicitado');
+      this.router.navigate(['/heroes']);
+    }
+  }
 
   publishers = Object.values(Publisher);
 
