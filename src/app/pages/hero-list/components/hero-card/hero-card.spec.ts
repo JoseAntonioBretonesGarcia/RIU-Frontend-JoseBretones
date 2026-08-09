@@ -31,12 +31,12 @@ describe('HeroCard', () => {
     expect(component).toBeTruthy();
   });
 
-  it('getInitials debería devolver las iniciales del nombre del héroe', () => {
+  it('getInitials should return the initials of the hero name', () => {
     expect(component.getInitials('Spiderman')).toBe('S');
     expect(component.getInitials('Wonder Woman')).toBe('WW');
   });
 
-  it('debería emitir el evento edit con el héroe al hacer click en editar', () => {
+  it('should emit the edit event with the hero when clicking edit', () => {
     // Arrange
     const editSpy = vi.fn();
     component.edit.subscribe(editSpy);
@@ -51,7 +51,7 @@ describe('HeroCard', () => {
     expect(editSpy).toHaveBeenCalledWith(mockHero);
   });
 
-  it('debería emitir el evento delete con el héroe al hacer click en borrar', () => {
+  it('should emit the delete event with the hero when clicking delete', () => {
     // Arrange
     const deleteSpy = vi.fn();
     component.delete.subscribe(deleteSpy);

@@ -17,7 +17,7 @@ describe('NotificationService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('success debería abrir un snackbar con el mensaje recibido', () => {
+  it('success should open a snackbar with the received message', () => {
     // Arrange
     const openSpy = vi.spyOn(snackBar, 'openFromComponent');
 

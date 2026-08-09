@@ -1,16 +1,16 @@
-import { Service, signal } from '@angular/core';
+import { computed, Service, signal } from '@angular/core';
 
 @Service()
 export class LoadingService {
-  private loading = signal(false);
-  isLoading = this.loading.asReadonly();
+  private activeRequests = signal(0);
+  isLoading = computed(() => this.activeRequests() > 0);
 
   async wrap<T>(operation: () => Promise<T>): Promise<T> {
-    this.loading.set(true);
+    this.activeRequests.update((count) => count + 1);
     try {
       return await operation();
     } finally {
-      this.loading.set(false);
+      this.activeRequests.update((count) => count - 1);
     }
   }
 }
